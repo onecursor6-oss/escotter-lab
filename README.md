@@ -12,7 +12,22 @@ One machine ran 18 internal comparisons. Each algorithm accepted its original me
 
 Run `node report.cjs` to validate the frozen dataset and check its aggregates offline. Use `node report.cjs --json` for the computed summaries. The original [benchmark source](https://github.com/onecursor6-oss/escotter-lab/tree/9784058f899fc448e40a292e6fa931b2e1f6a24f) and the version recorded in run-01.json identify the measurement. The worker code is unchanged in this release.
 
-After installing the dependencies below, run `node repeat.mjs > repeat.json` for three fresh Node.js passes over the three sizes. Keep the raw reference file unchanged. For a browser comparison use nine batches, run 32, 128 and 1024 bytes in order, three times, then check the individual exports on the report page. Timing differences are expected. The web templates in this kit refer to the hosted site's fonts and media. The tests and the Node benchmark run separately.
+## Reproduce ESC-R01
+
+[Browser runner](https://escotter.pages.dev/report#reproduce) · [한국어](https://escotter.pages.dev/report-ko#reproduce)
+
+Select **Run all 9 tests** to run 32, 128 and 1,024 bytes in that order, three times. Each comparison starts a fresh worker. The current tab processes the measurements locally. A language switch waits for a running series and transfers only validated result fields through this tab's temporary session storage.
+
+Save the JSON to inspect it locally. An imported file or a passing test cannot establish independence. The preview lets you inspect the draft before opening GitHub. Opening the draft transfers its aggregate text to GitHub. Submit only after removing any private information and filling in the runtime, limitations, conflicts and credit preference.
+
+To repeat in Node.js, install the dependencies below, then run
+
+```sh
+node repeat.mjs > repeat.json
+node check-repeat.cjs repeat.json
+```
+
+The checker uses no dependencies. It validates the exact nine-run order, sizes, algorithm checks and per-run medians, then prints a review draft. It accepts a full browser or Node export up to 128 KiB. Use the single-file checker on the report page for individual lab runs. For a failed run, use the blank [review form](https://escotter.pages.dev/report#review) and note the step that failed. Keep the reference data unchanged. These measurements are voluntary. No payment is offered.
 
 ## Reproduce the measurement
 

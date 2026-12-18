@@ -1,4 +1,9 @@
 # Project record
+2026-12-18 · Reproduction kit 0.6
+
+- Add the nine-run browser workflow, local file checks, aggregate export and GitHub draft preview.
+- Provide an offline checker shared with the browser. The reference measurements and worker remain unchanged.
+
 2026-12-18 · Signature lab 0.5
 
 - Publish ESC-R01, frozen batch means, an offline verifier and a repeat runner.

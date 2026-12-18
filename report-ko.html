@@ -4,7 +4,7 @@
 <link rel="icon" href="/favicon.png" sizes="48x48"><link rel="apple-touch-icon" href="/touch.png"><link rel="preload" href="/type/space-grotesk.woff" as="font" type="font/woff" crossorigin><link rel="stylesheet" href="/site.css?v=8"><link rel="stylesheet" href="/features.css?v=8"><link rel="stylesheet" href="/signature.css?v=8"><link rel="stylesheet" href="/brand.css?v=8">
 <meta property="og:site_name" content="EscOtter"><meta property="og:locale" content="ko_KR"><meta property="og:url" content="https://escotter.pages.dev/report-ko"><meta property="og:title" content="한 바이트와 세 가지 서명 · ESC-R01 · EscOtter"><meta property="og:description" content="Ed25519와 ML-DSA 비교 실험 18회 결과를 읽고 측정 파일을 검사하고 재현에 참여하세요.">
 <meta property="og:type" content="website"><meta property="og:image" content="https://escotter.pages.dev/share-report.jpg"><meta property="og:image:alt" content="EscOtter · Ed25519와 ML-DSA 보고서"><meta property="og:image:height" content="630"><meta property="og:image:width" content="1200">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@EscOtterLab"><meta name="twitter:image" content="https://escotter.pages.dev/share-report.jpg"><meta name="twitter:image:alt" content="EscOtter · Ed25519와 ML-DSA 보고서"></head>
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@EscOtterLab"><meta name="twitter:image" content="https://escotter.pages.dev/share-report.jpg"><meta name="twitter:image:alt" content="EscOtter · Ed25519와 ML-DSA 보고서"><link rel="stylesheet" href="/progress.css?v=9"></head>
 <body id="top" class="page-report"><a class="skip" href="#content">본문으로 건너뛰기</a>
 <header><div class="wrap bar"><a class="brand" href="/ko"><img alt="" src="/avatar.webp" width="43" height="43">EscOtter</a>
 <nav class="headnav" aria-label="주요 메뉴" id="sections"><a href="/benchmark-ko">실험실</a><a href="/report-ko" aria-current="page">보고서</a><a href="/research-ko">연구 소식</a><a href="/story-ko">만화</a><a href="/quiz-ko">퀴즈</a><a href="/whitepaper-ko">백서</a><a href="/community-ko">프로젝트</a></nav>
@@ -15,7 +15,7 @@
  <section class="sighero"><div class="kicker">ESC-R01 &nbsp; / &nbsp; 2026-12-18</div>
  <h1>서명 한 번에 드는 <em>시간과 공간</em></h1>
  <p>Chrome과 Node.js에서 세 가지 방식으로 메시지에 서명하고, 바이트 크기와 연산 시간을 측정했습니다. 지갑이나 실제 거래는 사용하지 않았습니다.</p>
- <div class="actions more"><a class="btn solid" href="#findings">결과 보기 ↓</a><a class="uline" href="#review">검토에 참여하기 ↗</a></div></section>
+ <div class="actions more"><a class="btn solid" href="#findings">결과 보기 ↓</a><a class="btn" href="#reproduce">9회 재현하기 ↓</a><a class="uline" href="#review">검토에 참여하기 ↗</a></div></section>
  <div class="introgrid"><article><span class="mono">01 / 크기</span><h2>64 → 2,420 B</h2><p>ML-DSA-44의 서명은 세 가지 메시지 크기 모두에서 Ed25519보다 2,356바이트 컸습니다. ML-DSA-65의 서명은 총 3,309바이트였습니다.</p></article>
  <article><span class="mono">02 / 무결성</span><h2>54 / 54</h2><p>총 54건에서 모두 원문이 검증됐고 한 바이트가 바뀐 메시지는 거부됐습니다. 기본 동작 검사이며 공격 저항성을 입증하지 않습니다.</p></article></div>
  <section id="findings" class="rboard"><div class="rhead"><h2>서명과 검증 시간</h2><span id="chartNote" aria-live="polite"></span></div>
@@ -32,11 +32,34 @@
  <label class="btn localfile">JSON 파일 선택<input id="compareFile" type="file" accept=".json,application/json"></label><output id="fileStatus" role="status"></output><button type="button" id="clearFile" hidden>내 파일 비교 지우기</button></div>
  <h3>실험 기록</h3><p>ESC-R01 · 내부 실험 · 2026-12-18</p><p><a class="uline" href="https://github.com/onecursor6-oss/escotter-lab/tree/9784058f899fc448e40a292e6fa931b2e1f6a24f">측정한 코드 ↗</a></p><p><a class="uline" href="/EscOtter-lab-kit.zip" download>실험 키트 받기 ↓</a></p>
  <p class="mini">원본 데이터 · SHA-256</p><code class="hash">32b8f42c0faf40aba69f3018816d6689b73a1c3550a35af2f6b74beee302ef8f</code></aside></div>
- <section class="peer" id="review"><span class="kicker">검토 기록</span><h2>독립 검토자를 모집합니다</h2><p>승인된 독립 검토는 0건입니다. 두 환경 모두 내부 측정입니다. 같은 조건을 재현하고 실패한 검사를 포함해 차이를 알려 주세요. 환경 종류와 주 버전, 집계 결과, 절차와 이해관계만 공유하세요. 개인정보와 키, 기기 식별자는 제외하세요.</p>
- <p>버튼을 누르면 GitHub의 공개 이슈 작성 화면이 열립니다. 관리자가 필수 항목을 확인한 뒤 동의를 받은 검토의 날짜와 근거 링크를 기록합니다. 다른 결과도 환영합니다. 자원 참여이며 지급이나 토큰 배분 권리는 생기지 않습니다.</p>
+ <section id="reproduce" class="repro" aria-labelledby="reproTitle">
+ <div class="repro-intro"><div><span class="eyeline"><i></i>ESC-R01 &nbsp; / &nbsp; 재현 실험</span>
+ <h2 id="reproTitle">이 기기에서 <em>9회 재현하기</em></h2>
+ <p>세 메시지 크기를 순서대로 세 번 반복합니다. 매번 새 시험 키로 Ed25519, ML-DSA-44와 ML-DSA-65를 검사합니다. 완료될 때까지 이 탭을 열어 두세요.</p>
+ <div class="actions more"><button id="reproStart" class="btn solid">9회 전체 실행</button>
+ <button class="btn" id="reproStop" hidden>중지</button>
+ <label class="btn localfile" id="reproFile">재현 파일 열기<input type="file" id="reproInput" accept=".json,application/json"></label></div>
+ <p class="repro-tip">이 기기 안에서 처리합니다. 지갑 연결, 로그인, 자동 전송이 없습니다. 브라우저나 Node.js의 전체 재현 파일을 지원합니다.</p>
+ <a class="uline" href="https://github.com/onecursor6-oss/escotter-lab#reproduce-esc-r01">Node.js 재현 방법 ↗</a></div>
+ <div class="process" id="reproProcess" aria-busy="false"><div class="process-title"><span>측정 횟수</span><strong id="reproCount">0 / 9</strong></div>
+ <progress id="reproMeter" value="0" max="9" aria-label="완료한 측정"></progress>
+ <div class="repro-steps" aria-hidden="true"><div><span>반복 1</span><b data-job="0" data-stage="waiting">32 B</b><b data-job="1" data-stage="waiting">128 B</b><b data-job="2" data-stage="waiting">1024 B</b></div><div><span>반복 2</span><b data-job="3" data-stage="waiting">32 B</b><b data-job="4" data-stage="waiting">128 B</b><b data-job="5" data-stage="waiting">1024 B</b></div><div><span>반복 3</span><b data-job="6" data-stage="waiting">32 B</b><b data-job="7" data-stage="waiting">128 B</b><b data-job="8" data-stage="waiting">1024 B</b></div></div>
+ <div class="process-status" role="status"><span id="reproState">준비 완료 · 회당 서명 3종</span> <span id="reproQueue"></span></div></div></div>
+ <noscript>자바스크립트를 켜거나 Node.js 재현 방법을 이용하세요.</noscript>
+ <div id="reproResult" hidden>
+ <div class="process-title"><h3>내 측정값</h3><span id="reproOrigin"></span></div>
+ <p>세 번 측정한 중앙값들의 중앙값을 밀리초로 표시합니다. 검사 통과는 시스템 보안이나 독립 검토 완료를 증명하지 않습니다.</p>
+ <table class="runs"><thead><tr><th scope="col">바이트</th><th scope="col">방식</th><th scope="col">서명 · ms</th><th scope="col">검증 · ms</th></tr></thead><tbody id="reproRows"></tbody></table>
+ <div class="actions more"><button id="reproSave" class="btn">측정 결과 저장 ↓</button>
+ <button id="reproCopy" class="btn">요약 복사</button>
+ <button class="uline" id="reproReset" hidden>결과 지우기</button><span id="reproCopied" role="status"></span></div>
+ <details id="reproDetails"><summary>영문 검토 초안 미리보기</summary><pre id="reproText"></pre>
+ <p>GitHub를 열면 이 요약이 GitHub에 전달됩니다. 실행 환경과 주 버전, 이해관계, 이름 공개 동의를 직접 작성하세요. 제출 시 공개됩니다. 개인 키나 개인정보는 넣지 마세요.</p>
+ <a id="reproIssue" class="btn" target="_blank" rel="noopener noreferrer" hidden>GitHub 초안 열기 ↗</a></details></div></section><section class="peer" id="review"><span class="kicker">검토 기록</span><h2>독립 검토자를 모집합니다</h2><p>승인된 독립 검토는 0건입니다. 두 환경 모두 내부 측정입니다. 같은 조건을 재현하고 실패한 검사를 포함해 차이를 알려 주세요. 환경 종류와 주 버전, 집계 결과, 절차와 이해관계만 공유하세요. 개인정보와 키, 기기 식별자는 제외하세요.</p>
+ <p>GitHub에 검토 초안이 열리며 제출 시 공개됩니다. 관리자가 필수 항목을 확인한 뒤 동의를 받은 검토의 날짜와 근거 링크를 기록합니다. 다른 결과도 환영합니다. 자원 참여이며 지급이나 토큰 배분 권리는 생기지 않습니다.</p>
  <div class="actions more"><a class="btn solid" href="https://github.com/onecursor6-oss/escotter-lab/issues/new?title=%5BESC-R01%5D+Independent+reproduction&amp;body=Public+review+of+ESC-R01%0ARuntime+and+major+version+only%3A%0AImplementation+version+%2F+source+commit%3A%0AMessage+sizes+and+number+of+repeats%3A%0ASignature+lengths+and+verification+checks%3A%0AMedian+sign+%2F+verify+times%2C+in+ms%3A%0ADifferences%2C+limitations+and+possible+conflicts%3A%0APermission+to+link+this+review+from+the+record+%28yes%2Fno%29%3A%0A%0APlease+remove+any+device+identifiers%2C+personal+details+and+secrets.+No+payment+is+offered.">검토 초안 작성 ↗</a><a class="uline" href="https://github.com/onecursor6-oss/escotter-lab/issues?q=is%3Aissue+ESC-R01">공개 제출 내역 ↗</a></div></section></main>
 <footer class="footer"><div class="wrap"><div class="row"><strong>EscOtter · ESC</strong><div class="actions">
 <a href="/ko#contribute">개발 참여</a><a href="/community-ko#disclosures">ESC 공개 현황</a><a href="https://github.com/onecursor6-oss/escotter-lab">GitHub ↗</a><a href="https://x.com/EscOtterLab">@EscOtterLab ↗</a></div></div>
 <div class="actions more footeraux"><a href="/report-ko#review">실험 검토</a><a href="/whitepaper-ko">백서</a><a href="/theme.mp3">테마곡 듣기 ♫</a><a href="/THIRD-PARTY.txt">라이브러리 출처</a><a href="#top">맨 위로 ↑</a></div>
 <p>ESC는 기존 ESCOTTER와 별개입니다. 이 사이트는 지갑 연결, 토큰 판매, 보상 청구를 제공하지 않습니다.</p></div></footer>
-<script src="/site.js?v=8"></script><script src="/review.js?v=8"></script></body></html>
+<script src="/site.js?v=8"></script><script src="/review.js?v=8"></script><script src="/reproduction.js?v=9"></script><script src="/reproduce-ui.js?v=9"></script></body></html>
