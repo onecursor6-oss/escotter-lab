@@ -2,6 +2,8 @@
 
 For a volunteer reproduction of ESC-R01, follow [the protocol](https://escotter.pages.dev/report#review) and [review checklist](REVIEWS.md). Share only synthetic measurements and public code. Do not include personal identifiers, device identifiers, wallet details, secrets or production vulnerabilities.
 
+For ESC-02, use the [source-specific drafting tool](https://escotter.pages.dev/research#card). Review the text, add any AI disclosure and choose what to post on GitHub. Keep the three answers under 180 words in total. The draft stays on your page until you leave.
+
 Pick one current **volunteer** issue. Leave a short comment describing your proposed change before submitting a pull request.
 
 - [ESC-01 · Recovery fixtures](https://github.com/onecursor6-oss/escotter-lab/issues/1) compares two synthetic policies that differ by one switch.

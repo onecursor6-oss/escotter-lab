@@ -1,0 +1,74 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Signature size lab · EscOtter</title>
+<meta name="description" content="Compare signature bytes across Solana, Ethereum, Bitcoin and ML-DSA. Test three signature lengths in your browser."><meta name="theme-color" content="#fffbf1">
+<link rel="canonical" href="https://escotter.pages.dev/sizes"><link rel="alternate" hreflang="en" href="https://escotter.pages.dev/sizes"><link rel="alternate" hreflang="ko" href="https://escotter.pages.dev/sizes-ko"><link rel="alternate" hreflang="x-default" href="https://escotter.pages.dev/sizes">
+<link rel="icon" href="/favicon.png" sizes="48x48"><link rel="apple-touch-icon" href="/touch.png"><link rel="preload" href="/type/space-grotesk.woff" as="font" type="font/woff" crossorigin><link rel="stylesheet" href="/site.css?v=8"><link rel="stylesheet" href="/features.css?v=8"><link rel="stylesheet" href="/brand.css?v=8">
+<meta property="og:site_name" content="EscOtter"><meta property="og:locale" content="en_US"><meta property="og:url" content="https://escotter.pages.dev/sizes"><meta property="og:title" content="Signature size lab · EscOtter"><meta property="og:description" content="Compare signature bytes across Solana, Ethereum, Bitcoin and ML-DSA. Test three signature lengths in your browser.">
+<meta property="og:type" content="website"><meta property="og:image" content="https://escotter.pages.dev/share.jpg"><meta property="og:image:alt" content="EscOtter · What if just one byte changes?"><meta property="og:image:height" content="630"><meta property="og:image:width" content="1200">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@EscOtterLab"><meta name="twitter:image" content="https://escotter.pages.dev/share.jpg"><meta name="twitter:image:alt" content="EscOtter · What if just one byte changes?"><link rel="stylesheet" href="/sizes.css?v=10"></head>
+<body id="top" class="page-sizes"><a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="/"><img alt="" src="/avatar.webp" width="43" height="43">EscOtter</a>
+<nav class="headnav" aria-label="Sections" id="sections"><a href="/benchmark">Lab</a><a href="/report">Report</a><a href="/research">Research</a><a href="/story">Comic</a><a href="/quiz">Quiz</a><a href="/whitepaper">Whitepaper</a><a href="/community">Project</a></nav>
+<div class="actions"><button id="sound" aria-pressed="false" aria-label="Play music and effects"><i></i><i></i><i></i><i></i></button>
+<a id="lang" href="/sizes-ko" lang="ko" hreflang="ko" aria-label="한국어">KO</a><button id="menu" aria-controls="sections" aria-expanded="false" aria-label="Open menu"><i></i><i></i></button></div></div><span id="loading" aria-hidden="true"></span></header>
+<audio id="soundtrack" preload="none" loop src="/theme.mp3"></audio><div id="notice" role="status"></div>
+
+<main id="content" class="wrap measure-page">
+<div class="scale-title">
+<span class="kicker">ESC-R02 &nbsp; / &nbsp; Signature sizes</span>
+<h1>How much room does <em>a signature</em> need?</h1>
+<p>Compare a familiar signature with a post-quantum alternative. Change the format or add signers to see the difference in bytes.</p>
+</div>
+<noscript><p>Enable JavaScript to calculate sizes. The sources below are available without it.</p></noscript>
+<section class="instrument10" id="model" aria-label="Signature comparison">
+<div class="controls10">
+<div class="pair10"><h2>Build a comparison</h2><button id="clearSize" class="uline">Reset</button></div>
+<fieldset><legend>Reference network</legend><div class="pick10"><button data-chain="sol" aria-pressed="true">Solana</button><button data-chain="eth" aria-pressed="false">Ethereum</button><button data-chain="btc" aria-pressed="false">Bitcoin</button></div></fieldset>
+<div id="encodingBlock" hidden><label for="encoding">Signature format</label><select id="encoding">
+<option value="sol">Ed25519 · 64 B</option><option value="eth">r, s, yParity · 65 B</option><option value="compact">ERC-2098 · 64 B</option><option value="btc">BIP 340 · 64 B</option><option value="hash">BIP 341 · explicit · 65 B</option></select></div>
+<p class="hint10" id="encodingNote"></p><a class="uline" target="_blank" rel="noopener noreferrer" id="encodingSource"></a>
+<fieldset><legend>Post-quantum signature</legend>
+<div class="pick10"><button data-level="44" aria-pressed="true">ML-DSA-44</button><button data-level="65" aria-pressed="false">ML-DSA-65</button></div></fieldset>
+<div class="pair10"><label for="signers">Signers</label><output id="signerCount" for="signers">1</output></div>
+<div class="steps10"><button aria-label="Remove one signer" id="oneLess">−</button><input type="range" id="signers" value="1" min="1" max="16" step="1"><button aria-label="Add one signer" id="oneMore">+</button></div>
+</div>
+<div class="screen10">
+<div class="pair10"><span class="key10"><i></i>Signature bytes added</span><span class="key10">ESC / 02</span></div>
+<div class="amount10"><b id="sizeExtra"></b><span id="sizeRatio"></span></div>
+<p id="sizeTake" role="status"></p>
+<div class="graph10">
+<div class="bar-row"><div><span id="oldName"></span><strong id="oldBytes"></strong></div><div class="rail" aria-hidden="true"><div id="oldBar"><span id="oldTicks"></span></div></div></div><div class="bar-row"><div><span id="pqName"></span><strong id="pqBytes"></strong></div><div class="rail" aria-hidden="true"><div id="pqBar"><span id="pqTicks"></span></div></div></div><div class="bar-row"><div><span id="dualName"></span><strong id="dualBytes"></strong></div><div class="rail" aria-hidden="true"><div id="dualBar"><span id="dualTicks"></span></div></div></div>
+<div class="pair10 axis10"><span>0 B</span><span>Linear scale</span><span id="axisMax"></span></div>
+</div>
+<p class="math10" id="sizeFormula"></p>
+</div>
+</section>
+<div class="under10"><p>One signature of each selected type per signer. “Both” adds the two lengths. No public keys, messages, framing or aggregation. This model does not predict fees or network support.</p>
+<div><div class="actions"><button class="btn solid" id="sizeShare">Copy settings link</button><button class="btn" id="sizeSave">Save model JSON</button></div>
+<span id="stateNotice" role="status"></span><input hidden aria-label="Share URL" id="sizeLinkText" readonly></div>
+</div>
+<section id="solLimit" class="limit10">
+<div><h2>A Solana size reference</h2><p>Subtract the selected ML-DSA signatures alone from each whole transaction limit. Space left still has to cover the message and other fields. Fitting the byte limit does not make a signature valid on Solana.</p>
+<a class="uline" target="_blank" rel="noopener noreferrer" href="https://solana.com/docs/core/transactions/versioned-transactions">Solana transaction formats ↗</a></div>
+<div class="limits10"><div>Legacy / v0 · 1,232 B<b id="legacyBudget"></b></div><div>v1 · 4,096 B<b id="v1Budget"></b></div></div></section>
+<section class="spot10" id="measure"><div><span class="kicker">Check on this device</span>
+<h2>Measure the signatures.</h2>
+<p>Use temporary keys to sign a 32-byte sample and verify the three lengths in the browser. The Ethereum and Bitcoin examples use published sizes only. No wallet, account or network transaction is involved.</p>
+<div class="actions"><button class="btn solid" id="checkLengths">Measure 3 signatures</button><button class="btn" id="stopLengths" hidden>Stop</button><a class="uline" href="/report#reproduce">Repeat the timing study →</a></div></div>
+<div class="labnote10"><span class="key10">ED25519 &nbsp; / &nbsp; ML-DSA</span>
+<p id="measureState" role="status">Start the check to compare actual lengths with 64 B, 2,420 B and 3,309 B.</p></div></section>
+<section class="sources10" id="method"><h2>Check the assumptions</h2>
+<p>EscOtter model 1 · 18 December 2026 · Internal work, awaiting independent review. Each line uses the number of signers multiplied by the encoded signature length. The multiplier compares ML-DSA with the reference. A larger signature says nothing about the security of a particular wallet.</p>
+<div class="sources-list10">
+<a class="uline" target="_blank" rel="noopener noreferrer" href="https://solana.com/docs/core/transactions">Solana · Ed25519 ↗</a>
+<a class="uline" target="_blank" rel="noopener noreferrer" href="https://eips.ethereum.org/EIPS/eip-2098">Ethereum · ERC-2098 ↗</a>
+<a class="uline" target="_blank" rel="noopener noreferrer" href="https://bips.dev/340/">Bitcoin · BIP 340 ↗</a>
+<a class="uline" target="_blank" rel="noopener noreferrer" href="https://bips.dev/341/">Bitcoin · BIP 341 ↗</a>
+<a class="uline" target="_blank" rel="noopener noreferrer" href="https://doi.org/10.6028/NIST.FIPS.204">NIST · FIPS 204 ↗</a>
+</div>
+<div class="actions"><a href="/research?paper=ml#card" class="btn solid">Review the standard →</a>
+<a href="/EscOtter-lab-kit.zip" download class="uline">Code & tests ↓</a><a href="/#chains" id="guideBack" class="uline">Wallet guides →</a></div>
+</section></main><footer class="footer"><div class="wrap"><div class="row"><strong>EscOtter · ESC</strong><div class="actions">
+<a href="/#contribute">Contribute</a><a href="/community#disclosures">ESC disclosures</a><a href="https://github.com/onecursor6-oss/escotter-lab">GitHub ↗</a><a href="https://x.com/EscOtterLab">@EscOtterLab ↗</a></div></div>
+<div class="actions more footeraux"><a href="/report#review">Review the experiment</a><a href="/whitepaper">Whitepaper</a><a href="/theme.mp3">Listen to the theme ♫</a><a href="/THIRD-PARTY.txt">Library credits</a><a href="#top">Back to top ↑</a></div>
+<p>ESC is separate from the earlier ESCOTTER token. No wallet connection, token sale or reward claim is offered here.</p></div></footer>
+<script src="/site.js?v=8"></script><script src="/sizes.js?v=10"></script><script src="/sizes-ui.js?v=10"></script></body></html>

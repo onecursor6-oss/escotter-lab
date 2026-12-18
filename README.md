@@ -4,6 +4,14 @@
 
 Compare Ed25519 with ML-DSA-44 and ML-DSA-65 on synthetic messages. Each run creates temporary keys locally. The browser accepts no wallet inputs. There is no token requirement.
 
+## ESC-R02 · Signature sizes
+
+[Compare signature lengths](https://escotter.pages.dev/sizes) · [한국어](https://escotter.pages.dev/sizes-ko) · [Review a primary source](https://escotter.pages.dev/research#card)
+
+Run `node check-sizes.cjs` offline. It checks 160 combinations and compares the lengths and self-checks in the 18 archived ESC-R01 runs. No installation is needed. For example, `node -e "console.log(require('./sizes.js').compute('eth','44',2))"` compares two 65-byte representations with two 2,420-byte signatures. Adding the two forms counts both signatures in full.
+
+The model counts one encoded signature per signer for each chosen format. A reference entry is one of Solana Ed25519, an Ethereum three-field or ERC-2098 compact signature, a BIP 340 signature or a Taproot example with the explicit hash-type byte. The browser measures Ed25519 and ML-DSA only. Ethereum and Bitcoin lengths come from the specifications. The Solana capacity examples subtract only ML-DSA signature bytes from published whole-transaction ceilings. They cannot establish transaction validity, cost, security or network support. See [methods and references](https://escotter.pages.dev/sizes#method). This is internal work awaiting independent review.
+
 ## ESC-R01 · 18 December 2026
 
 [Read the report](https://escotter.pages.dev/report) · [한국어 보고서](https://escotter.pages.dev/report-ko) · [Independent review record](REVIEWS.md)

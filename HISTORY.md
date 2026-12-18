@@ -1,4 +1,10 @@
 # Project record
+
+2026-12-18 · Signature sizes 0.7
+
+- Add ESC-R02, a five-format byte model with offline checks and a local length test.
+- Add a source-specific, local drafting tool for volunteer issue #2. No submissions are sent automatically.
+
 2026-12-18 · Reproduction kit 0.6
 
 - Add the nine-run browser workflow, local file checks, aggregate export and GitHub draft preview.
