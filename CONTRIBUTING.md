@@ -1,10 +1,13 @@
 # Contribute to EscOtter
-Pick a volunteer task at https://escotter.pages.dev/#contribute. Use only fictional data and published, non-sensitive sources.
 
-- ESC-01 covers recovery examples. Add a small test for one declared change.
-- ESC-02 covers research summaries. Include a primary source, publication status, study scope and a plain-language limitation.
-- ESC-03 covers evidence records. Use fictional dates and explain which records need another review.
+Pick one current **volunteer** issue. Leave a short comment describing your proposed change before submitting a pull request.
 
-In a proposal include the task ID, expected result, reproduction steps or sources, and any AI assistance. Make a public issue or pull request where available, or follow the X draft link on the site. No secrets, addresses, exploit methods or live target testing. Report real product flaws directly through the affected vendor’s private reporting process.
+- [ESC-01 · Recovery fixtures](https://github.com/onecursor6-oss/escotter-lab/issues/1) compares two synthetic policies that differ by one switch.
+- [ESC-02 · Evidence card](https://github.com/onecursor6-oss/escotter-lab/issues/2) summarizes one published source, its scope and limitations.
+- [ESC-03 · Rollback review](https://github.com/onecursor6-oss/escotter-lab/issues/3) defines when a fictional drill needs to be reviewed again.
 
-All current work is voluntary. No grant or payment is promised. A name is added to the public record only after acceptance and explicit permission. Do not pay anyone to submit.
+Include the issue number, expected outcome, minimal reproduction or primary sources, test output if relevant, and any AI assistance. For local timings give only the selected presets and broad platform class. Remove device identifiers.
+
+Use fictional data. Avoid wallet addresses, keys, live targets, exploit instructions and personal information. Report actual vulnerabilities privately to the affected vendor. Only submit material you have permission to share.
+
+The current issues are unpaid. No application fee, wallet, deposit or token is needed. Any future funded round requires new terms and proof of funding published before submissions open. Work submitted now creates no entitlement. See the [public record](https://escotter.pages.dev/community#disclosures).

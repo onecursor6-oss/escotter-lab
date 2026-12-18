@@ -1,0 +1,15 @@
+{
+  "name": "escotter-lab",
+  "version": "0.4.0",
+  "private": true,
+  "scripts": {
+    "test": "node tests.cjs && node check-benchmark.mjs",
+    "bench": "node --input-type=module -e \"import {compare} from './benchmark.mjs'; console.log(JSON.stringify(compare(),null,2))\"",
+    "build": "esbuild worker.mjs --bundle --platform=browser --format=iife --target=es2020 --minify --legal-comments=none --outfile=signature-worker.js"
+  },
+  "dependencies": {
+    "@noble/curves": "2.5.0",
+    "@noble/post-quantum": "0.8.0",
+    "esbuild": "0.28.2"
+  }
+}

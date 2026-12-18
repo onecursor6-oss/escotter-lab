@@ -1,4 +1,8 @@
 # Project record
+2026-12-18 · Signature lab 0.4
+- Compare the size and local timing of Ed25519, ML-DSA-44 and ML-DSA-65. Export batch results without signing material.
+- Opened volunteer tasks #1, #2 and #3. No reward round is active.
+
 2026-12-18 · Website update
 - English-first comics, a second episode, bilingual research notes, five quiz questions, local PNG cards and token disclosures.
 - No confirmed external contributors or rewards in this release.
