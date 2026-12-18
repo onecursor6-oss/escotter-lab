@@ -1,0 +1,10 @@
+{
+  "signer": true,
+  "verifier": true,
+  "recovery": false,
+  "rollback": false,
+  "identified": false,
+  "matched": true,
+  "reviewed": false,
+  "owned": true
+}
