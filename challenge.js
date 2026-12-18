@@ -2,8 +2,9 @@
 'use strict'
 const $=key=>document.getElementById(key), ko=document.documentElement.lang==='ko',t=(a,b)=>ko?b:a
 const steps=[...document.querySelectorAll('.question')],result=$('result'),bar=document.querySelector('progress')
-let points=0,cardFile=null
+let points=0,cardFile=null,position=0,answers=[]
 function show(index){
+ position=index
  steps.forEach((step,i)=>step.hidden=i!==index)
  result.hidden=index<steps.length
  $('progress').hidden=!result.hidden
@@ -17,6 +18,7 @@ steps.forEach((step,i)=>{
  const feedback=step.querySelector('.feedback'),next=step.querySelector('.advance')
  options.forEach((button,j)=>button.onclick=()=>{
    if(!feedback.hidden||button.disabled)return
+   answers[i]=j
    const ok=j===answer
    if(ok)points++
    bar.value=i+1
@@ -67,11 +69,37 @@ $('png').onclick=()=>{
  setTimeout(()=>URL.revokeObjectURL(a.href),4000)
 }
 $('again').onclick=()=>{
- points=0;bar.value=0;cardFile=null;$('native').hidden=true;$('msg').textContent=''
+ points=0;answers=[];bar.value=0;cardFile=null;$('native').hidden=true;$('msg').textContent=''
  for(const step of steps){
    for(const b of step.querySelectorAll('.option')){b.disabled=false;b.classList.remove('correct','miss')}
    step.querySelector('.advance').hidden=true;step.querySelector('.feedback').hidden=true
  }
  show(0)
+}
+// Keep the score in this tab only, across a single language change.
+const quizKey='escotter.quiz.switch.v1'
+$('lang').addEventListener('click',e=>{
+ if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
+ try{
+  const u=new URL(e.currentTarget.href)
+  sessionStorage.setItem(quizKey,JSON.stringify({path:u.pathname,at:Date.now(),answers,position}))
+  u.searchParams.set('resume','1')
+  e.currentTarget.href=u.href
+ }catch{}
+})
+const url=new URL(location.href)
+if(url.searchParams.has('resume')){
+ url.searchParams.delete('resume');history.replaceState(null,'',url)
+ try{
+  const raw=sessionStorage.getItem(quizKey)
+  sessionStorage.removeItem(quizKey)
+  if(raw&&raw.length<500){
+   const q=JSON.parse(raw)
+   if(q.path===url.pathname&&Math.abs(Date.now()-q.at)<120000&&Array.isArray(q.answers)&&q.answers.length<=steps.length&&q.answers.every(n=>[0,1,2].includes(n))&&Number.isInteger(q.position)&&q.position>=0&&[q.position,q.position+1].includes(q.answers.length)){
+    q.answers.forEach((v,i)=>steps[i].querySelectorAll('.option')[v].click())
+    show(q.position)
+   }
+  }
+ }catch{}
 }
 })()

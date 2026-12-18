@@ -1,4 +1,10 @@
 # Project record
+2026-12-18 · Signature lab 0.5
+
+- Publish ESC-R01, frozen batch means, an offline verifier and a repeat runner.
+- Keep the lab result and quiz progress across a language change in the same tab. Preserve research filters.
+- Invite independent reproductions. No external review has yet been accepted.
+
 2026-12-18 · Signature lab 0.4
 - Compare the size and local timing of Ed25519, ML-DSA-44 and ML-DSA-65. Export batch results without signing material.
 - Opened volunteer tasks #1, #2 and #3. No reward round is active.

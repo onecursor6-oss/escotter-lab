@@ -6,5 +6,11 @@
    document.getElementById('visible-count').textContent=items.filter(e=>!e.hidden).length+' / '+items.length
  }
  buttons.forEach(b=>b.onclick=()=>setFilter(b.dataset.filter))
- document.getElementById('lang').onclick=e=>{e.currentTarget.hash=location.hash}
+ const desired=new URLSearchParams(location.search).get('topic')
+ if(buttons.some(b=>b.dataset.filter===desired))setFilter(desired)
+ document.getElementById('lang').onclick=e=>{
+    const u=new URL(e.currentTarget.href)
+    u.searchParams.set('topic',buttons.find(b=>b.getAttribute('aria-pressed')==='true')?.dataset.filter||'all')
+    u.hash=location.hash;e.currentTarget.href=u.href
+ }
 })()

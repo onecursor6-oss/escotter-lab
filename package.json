@@ -1,9 +1,9 @@
 {
   "name": "escotter-lab",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": true,
   "scripts": {
-    "test": "node tests.cjs && node check-benchmark.mjs",
+    "test": "node tests.cjs && node check-benchmark.mjs && node report.cjs",
     "bench": "node --input-type=module -e \"import {compare} from './benchmark.mjs'; console.log(JSON.stringify(compare(),null,2))\"",
     "build": "esbuild worker.mjs --bundle --platform=browser --format=iife --target=es2020 --minify --legal-comments=none --outfile=signature-worker.js"
   },

@@ -4,6 +4,16 @@
 
 Compare Ed25519 with ML-DSA-44 and ML-DSA-65 on synthetic messages. Each run creates temporary keys locally. The browser accepts no wallet inputs. There is no token requirement.
 
+## ESC-R01 · 18 December 2026
+
+[Read the report](https://escotter.pages.dev/report) · [한국어 보고서](https://escotter.pages.dev/report-ko) · [Independent review record](REVIEWS.md)
+
+One machine ran 18 internal comparisons. Each algorithm accepted its original message and rejected the modified one in all 18 runs. Timings and storage sizes describe this implementation. The experiment estimates neither the security of a wallet nor the cost of a network transaction.
+
+Run `node report.cjs` to validate the frozen dataset and check its aggregates offline. Use `node report.cjs --json` for the computed summaries. The original [benchmark source](https://github.com/onecursor6-oss/escotter-lab/tree/9784058f899fc448e40a292e6fa931b2e1f6a24f) and the version recorded in run-01.json identify the measurement. The worker code is unchanged in this release.
+
+After installing the dependencies below, run `node repeat.mjs > repeat.json` for three fresh Node.js passes over the three sizes. Keep the raw reference file unchanged. For a browser comparison use nine batches, run 32, 128 and 1024 bytes in order, three times, then check the individual exports on the report page. Timing differences are expected. The web templates in this kit refer to the hosted site's fonts and media. The tests and the Node benchmark run separately.
+
 ## Reproduce the measurement
 
 Use Node.js 22.23 or a compatible newer release with npm. From this directory run
@@ -32,3 +42,7 @@ See [NIST FIPS 204](https://csrc.nist.gov/pubs/fips/204/final), [RFC 8032](https
 Run `node tests.cjs` for the separate six-rule declaration checker, all 256 switch combinations, five fictional reports and two quiz templates. No cryptography is involved in the checklist. Try `node -e "console.log(require('./policy.js').evaluate(require('./example.json')))"`. P1 checks declared signer and verifier support, P2 adds recovery and P3 records rollback. A1 checks inventory and scope, A2 independent review and A3 follow-up ownership. The quiz draws a share card locally on request.
 
 See CONTRIBUTING.md and HISTORY.md. The three current issues are voluntary. No payout, allocation or retroactive compensation is promised.
+
+## License scope
+
+The [MIT License](LICENSE) applies only to original EscOtter lab code in this repository, including scripts, tests, styles and template code. It does not grant rights to branding, the otter logo, artwork, comics, video, music, fonts, editorial material or third-party code. Dependencies retain their own licenses. See [third-party notices](THIRD-PARTY.txt). Please contribute only code you can release under these terms.
